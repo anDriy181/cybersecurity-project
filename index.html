@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Основи кібербезпеки</title>
+
+<style>
+/* ------------------------------------------------ */
+/*                ГЛОБАЛЬНІ СТИЛІ                   */
+/* ------------------------------------------------ */
+body {
+    font-family: Arial, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    margin: 0;
+    padding: 0;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ------------------------------------------------ */
+/*              МЕНЮ НАВІГАЦІЇ                      */
+/* ------------------------------------------------ */
+nav {
+    position: sticky;
+    top: 0;
+    background: #161b22;
+    padding: 15px;
+    border-bottom: 1px solid #30363d;
+    z-index: 100;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+nav a {
+    color: #58a6ff;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #1f6feb;
+    text-shadow: 0 0 8px #1f6feb;
+}
+
+/* ------------------------------------------------ */
+/*               КОНТЕЙНЕР І КАРТКИ                 */
+/* ------------------------------------------------ */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #58a6ff;
+    margin-bottom: 15px;
+}
+
+.section {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    background: #161b22;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid #30363d;
+    transition: 0.5s ease;
+}
+
+/* ------------------------------------------------ */
+/*            ІНДИВІДУАЛЬНІ ЕФЕКТИ КАРТОК           */
+/* ------------------------------------------------ */
+
+/* Віруси */
+.card.virus:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #ff4242;
+    border-color: #ff4242;
+    animation: shake 0.35s linear;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    30% { transform: translateX(-5px); }
+    60% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+/* Фішинг */
+.card.phishing:hover {
+    box-shadow: 0 0 25px #f7e46a;
+    border-color: #f7e46a;
+    animation: swing 0.6s ease-in-out;
+}
+@keyframes swing {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(2deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* DDoS */
+.card.ddos:hover {
+    box-shadow: 0 0 30px #b56cff;
+    border-color: #b56cff;
+    animation: pulse 1s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+/* Соціальна інженерія */
+.card.social:hover {
+    transform: rotateY(7deg);
+    box-shadow: 0 0 25px #5bc7ff;
+    border-color: #5bc7ff;
+}
+
+/* Фото + відео */
+img, iframe {
+    max-width: 100%;
+    border-radius: 12px;
+    border: 1px solid #30363d;
+    margin: 15px 0;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ------------------------------------------------ -->
+<!--                    МЕНЮ                          -->
+<!-- ------------------------------------------------ -->
+<nav>
+    <ul>
+        <li><a onclick="showSection('virus')">Віруси</a></li>
+        <li><a onclick="showSection('phishing')">Фішинг</a></li>
+        <li><a onclick="showSection('ddos')">DDoS</a></li>
+        <li><a onclick="showSection('social')">Соціальна інженерія</a></li>
+        <li><a onclick="showSection('media')">Медіа</a></li>
+        <li><a onclick="showSection('sources')">Джерела</a></li>
+        <li><a onclick="showSection('author')">Про автора</a></li>
+
+    </ul>
+</nav>
+
+<div class="container">
+
+<!-- ------------------------------------------------ -->
+<!--                РОЗДІЛ: ВІРУСИ                   -->
+<!-- ------------------------------------------------ -->
+<div id="virus" class="section">
+
+<h1>Віруси та шкідливе ПЗ</h1>
+
+<div class="card virus">
+<h2>Що таке комп’ютерні віруси?</h2>
+<p>Комп'ютерні віруси — це шкідливі програми, які можуть самостійно поширюватися, пошкоджувати файли, красти дані або виводити систему з ладу.</p>
+</div>
+
+<div class="card virus">
+<h2>Основні типи вірусів</h2>
+<ul>
+<li><b>Трояни</b> — маскуються під корисні програми.</li>
+<li><b>Черви</b> — поширюються автоматично через мережу.</li>
+<li><b>Шпигунські програми</b> — стежать за діями користувача.</li>
+<li><b>Рансомware</b> — шифрує файли і вимагає викуп.</li>
+</ul>
+</div>
+
+<div class="card virus">
+<h2>Як захиститися?</h2>
+<ul>
+<li>Використовувати антивірус.</li>
+<li>Не відкривати невідомі файли.</li>
+<li>Не встановлювати софт з сумнівних сайтів.</li>
+<li>Оновлювати систему.</li>
+</ul>
+</div>
+
+</div>
+
+<!-- ------------------------------------------------ -->
+<!--                РОЗДІЛ: ФІШИНГ                  -->
+<!-- ------------------------------------------------ -->
+<div id="phishing" class="section hidden">
+
+<h1>Фішинг</h1>
+
+<div class="card phishing">
+<h2>Що таке фішинг?</h2>
+<p>Фішинг — це шахрайство, при якому злочинці створюють підробні сайти або листи, щоб викрасти логіни, паролі, банківські дані.</p>
+</div>
+
+<div class="card phishing">
+<h2>Види фішингу</h2>
+<ul>
+<li><b>Email-фішинг</b> — фальшиві листи від банків, сервісів.</li>
+<li><b>Spear-фішинг</b> — персоналізовані атаки на конкретну людину.</li>
+<li><b>Smishing</b> — фішинг через SMS.</li>
+<li><b>Vishing</b> — телефонні дзвінки від "працівників банку".</li>
+</ul>
+</div>
+
+<div class="card phishing">
+<h2>Як розпізнати фішинг?</h2>
+<ul>
+<li>Страшні повідомлення ("Ваш акаунт заблоковано!")</li>
+<li>Посилання на підробні сайти</li>
+<li>Граматичні помилки</li>
+<li>Вимога терміново ввести дані</li>
+</ul>
+</div>
+
+</div>
+
+<!-- ------------------------------------------------ -->
+<!--                 РОЗДІЛ: DDOS                    -->
+<!-- ------------------------------------------------ -->
+<div id="ddos" class="section hidden">
+
+<h1>DDoS-атаки</h1>
+
+<div class="card ddos">
+<h2>Що таке DDoS?</h2>
+<p>DDoS-атака — це переповнення сервера величезним обсягом трафіку, щоб він перестав працювати.</p>
+</div>
+
+<div class="card ddos">
+<h2>Основні типи DDoS</h2>
+<ul>
+<li><b>Атаки на рівні мережі</b> (UDP-flood, SYN-flood)</li>
+<li><b>Атаки на рівні застосунків</b> (HTTP-flood)</li>
+<li><b>Атаки за допомогою ботнетів</b></li>
+</ul>
+</div>
+
+<div class="card ddos">
+<h2>Захист від DDoS</h2>
+<ul>
+<li>Фільтрація трафіку.</li>
+<li>Хмарні анти-DDoS сервіси.</li>
+<li>Зміна IP, використання CDN.</li>
+</ul>
+</div>
+
+</div>
+
+<!-- ------------------------------------------------ -->
+<!--            РОЗДІЛ: СОЦІАЛЬНА ІНЖЕНЕРІЯ         -->
+<!-- ------------------------------------------------ -->
+<div id="social" class="section hidden">
+
+<h1>Соціальна інженерія</h1>
+
+<div class="card social">
+<h2>Що це таке?</h2>
+<p>Соціальна інженерія — це техніка маніпулювання людиною, щоб вона добровільно розкрила секретні дані.</p>
+</div>
+
+<div class="card social">
+<h2>Приклади соціальної інженерії</h2>
+<ul>
+<li><b>Прикидання працівником банку</b></li>
+<li><b>Підробні дзвінки техпідтримки</b></li>
+<li><b>Психологічний тиск ("Ваш акаунт зламають!")</b></li>
+<li><b>Приманка</b> — флешка з вірусом</li>
+</ul>
+</div>
+
+<div class="card social">
+<h2>Як захиститися?</h2>
+<ul>
+<li>Перевіряти інформацію.</li>
+<li>Не довіряти незнайомцям.</li>
+<li>Не давати паролі навіть “працівникам служби підтримки”.</li>
+<li>Бути уважним до деталей.</li>
+</ul>
+</div>
+
+</div>
+
+<!-- ------------------------------------------------ -->
+<!--                РОЗДІЛ: МЕДІА                   -->
+<!-- ------------------------------------------------ -->
+<div id="media" class="section hidden">
+    <h1>Медіаматеріали</h1>
+
+    <div style="background: transparent; border: none; text-align: center;"> 
+        
+        <div class="img-box" style="margin-bottom: 25px;">
+            <img src="https://apiua.icoola.ua/storage/images/qRM5iYAPpv7O5c5mM1NNBHqF0PjfQl8Zh2ejJhPl.png?q=80&w=900" 
+                 alt="Cybersecurity Image" 
+                 style="display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid #30363d; background: none;">
+        </div>
+
+        <div class="card" style="background: #161b22; border: 1px solid #30363d;">
+            <p>Для кращого розуміння теми рекомендуємо переглянути відео за посиланням нижче:</p>
+            <div style="margin-top: 20px;">
+                <a href="https://www.youtube.com/watch?v=An4kL9M7fJI" 
+                   target="_blank" 
+                   class="btn">
+                   📺 Посилання на відео на тему "Основи кібербезпеки"
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<div id="sources" class="section hidden">
+    <h1>Джерела інформації</h1>
+    <div class="card">
+        <h2>Використані ресурси</h2>
+        <ul>
+            <li><a href="https://cip.gov.ua/" target="_blank" style="color: #58a6ff;">Держспецзв'язку України</a> — офіційні поради з кібергігієни.</li>
+            <li><a href="https://www.cisecurity.org/" target="_blank" style="color: #58a6ff;">Center for Internet Security (CIS)</a> — міжнародні стандарти безпеки.</li>
+            <li><a href="https://edu.google.com/intl/uk/safety/" target="_blank" style="color: #58a6ff;">Google Безпека</a> — курси та поради для користувачів.</li>
+            <li><a href="https://uk.wikipedia.org/wiki/%D0%92%D1%96%D0%B4%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D1%96_%D0%BC%D0%B5%D1%80%D0%B5%D0%B6%D0%B5%D0%B2%D1%96_%D0%B0%D1%82%D0%B0%D0%BA%D0%B8" target="_blank" style="color: #58a6ff;">Wikipedia</a> — теоретичні основи мережевих атак.</li>
+        </ul>
+    </div>
+</div>
+
+<div id="author" class="section hidden">
+    <h1>Про автора</h1>
+    <div class="card social"> <div style="text-align: center;">
+            <div style="width: 150px; height: 150px; background: #30363d; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 40px;">
+                👤
+            </div>
+            <h2>Баван Андрій В'ячеславович</h2>
+            <p>Студент групи: <b>3КН-25Б</b></p>
+            <p>Дисципліна: <b>Вступ до фаху</b></p>
+            <p>Цей проект створений для підвищення обізнаності користувачів у сфері інформаційної безпеки.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ------------------------------------------------ -->
+<!--              СКРИПТ ПЕРЕКЛЮЧЕННЯ СТОРІНОК       -->
+<!-- ------------------------------------------------ -->
+<script>
+function showSection(name) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.add('hidden'));
+    document.getElementById(name).classList.remove('hidden');
+}
+
+</script>
+
+</body>
+</html>

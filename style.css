@@ -1,0 +1,207 @@
+/* ====== Загальні стилі ====== */
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+/* ====== Header (Hero) ====== */
+
+.hero {
+    height: 100vh;
+    background: linear-gradient(135deg, #0d1117, #1b2330);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.title {
+    font-size: 3.2em;
+    margin-bottom: 10px;
+    color: #58a6ff;
+    animation: fadeDown 1s ease;
+}
+
+.subtitle {
+    font-size: 1.3em;
+    opacity: 0.8;
+    animation: fadeDown 1.4s ease;
+}
+
+.btn {
+    margin-top: 30px;
+    padding: 14px 28px;
+    background: #58a6ff;
+    color: #0d1117;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #58a6ff55;
+    transition: 0.3s;
+    animation: fadeDown 1.8s ease;
+}
+
+.btn:hover {
+    background: #1f6feb;
+    box-shadow: 0 0 20px #58a6ff99;
+}
+
+/* ====== Секції ====== */
+
+.section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.section.gray {
+    background: #11161f;
+    border-top: 1px solid #1f2937;
+    border-bottom: 1px solid #1f2937;
+}
+
+.section-title {
+    font-size: 2.2em;
+    text-align: center;
+    color: #58a6ff;
+    margin-bottom: 40px;
+}
+
+/* ====== Картка ====== */
+
+.card {
+    background: #161b22;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00000055;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px #00000088;
+}
+
+.image {
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+/* ====== Поради ====== */
+
+.tips-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.tip {
+    padding: 20px;
+    background: #161b22;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 1.1em;
+    box-shadow: 0 0 15px #00000055;
+}
+
+/* анімація появи елементів */
+.animated-card {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: slideUp 1s forwards;
+}
+
+.animated-card:nth-child(1) { animation-delay: 0.2s; }
+.animated-card:nth-child(2) { animation-delay: 0.4s; }
+.animated-card:nth-child(3) { animation-delay: 0.6s; }
+.animated-card:nth-child(4) { animation-delay: 0.8s; }
+
+/* ====== Відео ====== */
+
+.video-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+iframe {
+    width: 100%;
+    max-width: 700px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #00000066;
+}
+
+/* ====== Footer ====== */
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #0d1117;
+    color: #8b949e;
+    margin-top: 40px;
+}
+
+.video-box iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Це зробить відео адаптивним */
+    border-radius: 12px;
+}
+
+/* ====== Анімації ====== */
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeDown 1s ease forwards;
+}
+/* Базовий стиль карток */
+.card {
+    background: #161b22;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00000055;
+    margin-bottom: 30px;
+    transition: 0.35s ease;
+    border: 1px solid transparent;
+}
+
+/* ====== ІНДИВІДУАЛЬНІ ЕФЕКТИ ====== */
+
+/* 🦠 Віруси — ЧЕРВОНЕ підсвічування */
+.virus:hover {
+    transform: translateY(-7px) scale(1.05);
+    border-color: #ff4d4d;
+    box-shadow: 0 0 25px #ff4d4d88;
+}
+
+/* 🎣 Фішинг — ЖОВТЕ підсвічування */
+.phishing:hover {
+    transform: translateY(-7px) scale(1.05);
+    border-color: #ffd84d;
+    box-shadow: 0 0 25px #ffd84d88;
+}
+
+/* 💣 DDoS — ФІОЛЕТОВЕ підсвічування */
+.ddos:hover {
+    transform: translateY(-7px) scale(1.05);
+    border-color: #b44dff;
+    box-shadow: 0 0 25px #b44dff88;
+}
+
+/* 👤 Соціальна інженерія — БЛАКИТНЕ підсвічування */
+.social:hover {
+    transform: translateY(-7px) scale(1.05);
+    border-color: #4da6ff;
+    box-shadow: 0 0 25px #4da6ff88;
+}
